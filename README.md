@@ -1,0 +1,211 @@
+<h1 align="center">
+  <img src="assets/veridion.svg" alt="Veridion" width="64" />
+  <br>
+  Veridion Company Intelligence MCP
+</h1>
+
+<p align="center">Connect AI agents to live data on 780M+ companies: who a company is, who owns it, where it operates, what it makes, and its ESG record.</p>
+
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=veridion&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInZlcmlkaW9uLWNvbXBhbnktaW50ZWxsaWdlbmNlLW1jcCJdfQ=="><img src="https://custom-icon-badges.demolab.com/badge/Install_in_Cursor-000000?style=for-the-badge&logo=cursor-ai-white" alt="Install in Cursor" /></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=veridion&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22veridion-company-intelligence-mcp%22%5D%7D"><img src="https://custom-icon-badges.demolab.com/badge/Install_in_VS_Code-007ACC?style=for-the-badge&logo=vsc&logoColor=white" alt="Install in VS Code" /></a>
+  <!-- Add the Claude and ChatGPT badges here once those directory listings are approved. -->
+</p>
+
+<p align="center">
+  <a href="https://veridion.com/developers/mcp"><b>Documentation</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.npmjs.com/package/veridion-company-intelligence-mcp"><b>NPM Package</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://veridion.com/developers/self-serve-plans"><b>Create a free account</b></a>
+</p>
+
+## Installation
+
+You need Node.js 20 or later and a Veridion account. The MCP is included in every plan, Free included.
+
+### 1. Sign in once
+
+```bash
+npx -y veridion-company-intelligence-mcp login
+```
+
+Your browser opens the Veridion sign-in page. Sign in with your work email and the code we send you. Signing in
+before you add the server means your AI client finds you already connected when it starts.
+
+### 2. Add it to your client
+
+Every client runs the same command, `npx -y veridion-company-intelligence-mcp`. Pick yours below.
+
+### Claude Desktop
+
+Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), then restart Claude:
+
+```json
+{
+    "mcpServers": {
+        "veridion": {
+            "command": "npx",
+            "args": ["-y", "veridion-company-intelligence-mcp"]
+        }
+    }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add veridion -- npx -y veridion-company-intelligence-mcp
+```
+
+### Codex
+
+```bash
+codex mcp add veridion -- npx -y veridion-company-intelligence-mcp
+```
+
+### Cursor
+
+Use the **Install in Cursor** button above, or add the same `mcpServers` entry as Claude Desktop to
+`~/.cursor/mcp.json`.
+
+### VS Code and GitHub Copilot
+
+Copilot's agent mode in VS Code uses VS Code's MCP servers. Use the **Install in VS Code** button above, or add this
+to `.vscode/mcp.json` in your project (or to your user `mcp.json` for every project):
+
+```json
+{
+    "servers": {
+        "veridion": {
+            "type": "stdio",
+            "command": "npx",
+            "args": ["-y", "veridion-company-intelligence-mcp"]
+        }
+    }
+}
+```
+
+Then pick **Agent** in the Copilot Chat view; the Veridion tools appear in its tool list.
+
+Copilot in JetBrains IDEs, Visual Studio, Eclipse and Xcode takes the same server in its own `mcp.json`. In the
+Copilot CLI, run `/mcp add` and enter the same command. The Copilot coding agent on GitHub.com is not supported: it
+runs without a browser, so it cannot sign in.
+
+### Other MCP Clients
+
+Most clients take the standard `mcpServers` shape:
+
+```json
+{
+    "mcpServers": {
+        "veridion": {
+            "command": "npx",
+            "args": ["-y", "veridion-company-intelligence-mcp"]
+        }
+    }
+}
+```
+
+<details>
+<summary><b>Client-specific configs</b></summary>
+
+| Client     | Where to add it                         |
+| ---------- | --------------------------------------- |
+| Windsurf   | `~/.codeium/windsurf/mcp_config.json`   |
+| Gemini CLI | `~/.gemini/settings.json`               |
+| Zed        | `settings.json` under `context_servers` |
+| LM Studio  | `mcp.json`                              |
+| OpenCode   | `opencode.json`                         |
+| Kiro       | `~/.kiro/settings/mcp.json`             |
+
+</details>
+
+## Available Tools
+
+23 read-only tools. The tools you see follow the Veridion data products in your plan.
+
+### Identity & enrichment
+
+| Tool                      | Description                                                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `veridion_match`          | Resolve a messy record (name with address, website, registry ID or phone) to one company, with a confidence score |
+| `veridion_lookup_company` | Ranked candidates for a company name or website                                                                   |
+| `veridion_get_company`    | Full profile: legal identity, addresses, size, revenue, industry codes, business model and contacts               |
+
+### Search
+
+| Tool                               | Description                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `veridion_find_suppliers`          | Companies that make, sell or provide a product or service, filtered by location, size and capabilities              |
+| `veridion_verify_companies`        | A verdict with evidence for each claim about each company: where it operates, headcount, activities, certifications |
+| `veridion_segment_companies`       | Count and list companies matching a profile, for market sizing, target lists and regulatory scoping                 |
+| `veridion_get_locations_taxonomy`  | The location vocabulary for search filters                                                                          |
+| `veridion_get_industries_taxonomy` | The industry vocabulary for search filters                                                                          |
+
+### Ownership
+
+| Tool                           | Description                                           |
+| ------------------------------ | ----------------------------------------------------- |
+| `veridion_get_ultimate_parent` | The company at the top of a company's corporate group |
+
+### Location
+
+| Tool                                     | Description                                              |
+| ---------------------------------------- | -------------------------------------------------------- |
+| `veridion_resolve_address`               | The business operating at an address                     |
+| `veridion_get_location`                  | One business location in detail                          |
+| `veridion_list_company_locations`        | A company's active sites, with activity and size at each |
+| `veridion_get_company_locations_summary` | A company's footprint by country                         |
+| `veridion_get_building`                  | A building's footprint, height and floors                |
+| `veridion_get_building_locations`        | Every business in a building                             |
+| `veridion_find_locations_in_area`        | Businesses inside a parcel polygon or bounding box       |
+
+### Products & services
+
+| Tool                                     | Description                                                                              |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `veridion_get_company_offerings_summary` | The shape of a company's catalogue by UNSPSC class                                       |
+| `veridion_get_company_products`          | Each product with its materials, certifications, identifiers and manufacturing countries |
+| `veridion_get_company_services`          | Each service line by class                                                               |
+
+### ESG
+
+| Tool                                 | Description                                           |
+| ------------------------------------ | ----------------------------------------------------- |
+| `veridion_get_esg_scores`            | ESG scores from 0 to 100, with justifications         |
+| `veridion_get_esg_news`              | ESG news about a company                              |
+| `veridion_get_esg_commitments`       | A company's published ESG commitments                 |
+| `veridion_get_esg_processing_status` | Progress of ESG data that is being computed on demand |
+
+## Authentication
+
+There is no API key to copy. The server signs you in with your Veridion account, in your browser, using OAuth with
+PKCE.
+
+- Your session is stored in `~/.veridion/mcp-session.json`, readable only by you.
+- When the session expires, the browser opens again on the next tool call. Sign in and the call goes through.
+- To sign in ahead of time, for example before starting your AI client:
+
+    ```bash
+    npx -y veridion-company-intelligence-mcp login
+    ```
+
+- To sign out on this computer:
+
+    ```bash
+    npx -y veridion-company-intelligence-mcp logout
+    ```
+
+Tool calls spend your plan's monthly credits. See [plans](https://veridion.com/developers/self-serve-plans).
+
+## Troubleshooting
+
+| Symptom                                            | Fix                                                                                                                                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The server shows as failed when your client starts | Run `npx -y veridion-company-intelligence-mcp login`, then restart the server from your client's MCP settings. A client stops waiting if the first sign-in takes too long. |
+| `spawn npx ENOENT`                                 | Your client can't find Node.js, common with nvm. Set `command` to the full path from `which npx`.                                                                          |
+| Sign-in refuses your email address                 | Use your work email. Personal and disposable addresses can't be used.                                                                                                      |
+| A tool says your account has no access to it       | Your plan doesn't include that data product. See [plans](https://veridion.com/developers/self-serve-plans).                                                                |
+
+Built by [Veridion](https://veridion.com).

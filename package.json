@@ -1,0 +1,53 @@
+{
+    "name": "veridion-company-intelligence-mcp",
+    "version": "0.1.0",
+    "description": "Veridion Company Intelligence for Claude Desktop, Cursor, VS Code and any MCP client: live data on 780M+ companies.",
+    "keywords": [
+        "mcp",
+        "model-context-protocol",
+        "veridion",
+        "company-data",
+        "firmographics",
+        "kyb",
+        "supplier-discovery",
+        "esg"
+    ],
+    "homepage": "https://veridion.com/developers/mcp",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/veridion-com/veridion-cli-mcp.git"
+    },
+    "license": "MIT",
+    "author": "Veridion",
+    "mcpName": "com.veridion/data",
+    "bin": {
+        "veridion-company-intelligence-mcp": "dist/index.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.build.json",
+        "test": "jest",
+        "test:cov": "jest --coverage",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepublishOnly": "npm run build && npm test"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/client": "^2.5.0",
+        "@modelcontextprotocol/server": "^2.5.0"
+    },
+    "devDependencies": {
+        "@types/jest": "^30.0.0",
+        "@types/node": "^22.20.7",
+        "jest": "^30.5.2",
+        "prettier": "^3.10.2",
+        "ts-jest": "^29.4.15",
+        "typescript": "^6.0.3"
+    }
+}
