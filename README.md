@@ -13,7 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://veridion.com/developers/mcp"><b>Documentation</b></a>
+  <a href="https://docs.veridion.com/docs/mcp-overview"><b>Documentation</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://docs.veridion.com/docs/mcp-example-prompts-and-tips"><b>Example prompts</b></a>
   &nbsp;·&nbsp;
   <a href="https://www.npmjs.com/package/veridion-company-intelligence-mcp"><b>NPM Package</b></a>
   &nbsp;·&nbsp;
@@ -123,7 +125,8 @@ Most clients take the standard `mcpServers` shape:
 
 ## Available Tools
 
-23 read-only tools. The tools you see follow the Veridion data products in your plan.
+23 read-only tools. The tools you see follow the Veridion data products in your plan. Inputs, outputs and examples
+for each tool are in the [tools reference](https://docs.veridion.com/docs/mcp-tools).
 
 ### Identity & enrichment
 
@@ -207,5 +210,13 @@ Tool calls spend your plan's monthly credits. See [plans](https://veridion.com/d
 | `spawn npx ENOENT`                                 | Your client can't find Node.js, common with nvm. Set `command` to the full path from `which npx`.                                                                          |
 | Sign-in refuses your email address                 | Use your work email. Personal and disposable addresses can't be used.                                                                                                      |
 | A tool says your account has no access to it       | Your plan doesn't include that data product. See [plans](https://veridion.com/developers/self-serve-plans).                                                                |
+
+## Learn more
+
+- [MCP overview](https://docs.veridion.com/docs/mcp-overview): how the Veridion MCP works and what it covers
+- [Tools reference](https://docs.veridion.com/docs/mcp-tools): every tool, its inputs and its outputs
+- [Example prompts and tips](https://docs.veridion.com/docs/mcp-example-prompts-and-tips): prompts that get the most out of the tools
+- [Veridion API docs](https://docs.veridion.com): the APIs behind the tools
+- [Veridion MCP](https://veridion.com/developers/mcp): use cases and integrations
 
 Built by [Veridion](https://veridion.com).
