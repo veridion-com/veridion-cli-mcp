@@ -17,8 +17,6 @@
   &nbsp;·&nbsp;
   <a href="https://docs.veridion.com/docs/mcp-example-prompts-and-tips"><b>Example prompts</b></a>
   &nbsp;·&nbsp;
-  <a href="https://www.npmjs.com/package/veridion-company-intelligence-mcp"><b>NPM Package</b></a>
-  &nbsp;·&nbsp;
   <a href="https://veridion.com/developers/self-serve-plans"><b>Create a free account</b></a>
 </p>
 
