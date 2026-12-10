@@ -200,6 +200,22 @@ PKCE.
 
 Tool calls spend your plan's monthly credits. See [plans](https://veridion.com/developers/self-serve-plans).
 
+## What this package accesses
+
+Security scanners list what a package can do on your computer. This is everything this one does, and why:
+
+| Access                | What for                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Starts a process      | Opens your default browser at the Veridion sign-in page (`open` on macOS, `xdg-open` on Linux, `rundll32` on Windows). Nothing else is run. |
+| Local network server  | Listens on `127.0.0.1`, on a random port, only while you sign in, to receive the result from your browser.                                  |
+| Internet              | Connects to `https://data.veridion.com/mcp` and the Veridion sign-in server it points to (`auth.veridion.com`). No other hosts.             |
+| Files                 | Reads and writes `~/.veridion/mcp-session.json`, readable only by your user account.                                                        |
+| Environment variables | Reads `VERIDION_MCP_URL` if you set it, to use a different Veridion server URL. It must be `https`.                                         |
+
+The package has no install scripts and no telemetry, and it never asks for or stores your password or an API key. Each release is
+published from GitHub Actions with [npm provenance](https://docs.npmjs.com/generating-provenance-statements), so you can check
+it was built from this repository. To report a problem, [open an issue](https://github.com/veridion-com/veridion-cli-mcp/issues).
+
 ## Troubleshooting
 
 | Symptom                                            | Fix                                                                                                                                                                        |
