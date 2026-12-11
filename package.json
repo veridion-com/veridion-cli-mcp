@@ -1,6 +1,6 @@
 {
     "name": "veridion-company-intelligence-mcp",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Veridion Company Intelligence for Claude Desktop, Cursor, VS Code and any MCP client: live data on 780M+ companies.",
     "keywords": [
         "mcp",

@@ -123,7 +123,7 @@ Most clients take the standard `mcpServers` shape:
 
 ## Available Tools
 
-23 read-only tools. The tools you see follow the Veridion data products in your plan. Inputs, outputs and examples
+24 read-only tools. The tools you see follow the Veridion data products in your plan. Inputs, outputs and examples
 for each tool are in the [tools reference](https://docs.veridion.com/docs/mcp-tools).
 
 ### Identity & enrichment
@@ -136,13 +136,14 @@ for each tool are in the [tools reference](https://docs.veridion.com/docs/mcp-to
 
 ### Search
 
-| Tool                               | Description                                                                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `veridion_find_suppliers`          | Companies that make, sell or provide a product or service, filtered by location, size and capabilities              |
-| `veridion_verify_companies`        | A verdict with evidence for each claim about each company: where it operates, headcount, activities, certifications |
-| `veridion_segment_companies`       | Count and list companies matching a profile, for market sizing, target lists and regulatory scoping                 |
-| `veridion_get_locations_taxonomy`  | The location vocabulary for search filters                                                                          |
-| `veridion_get_industries_taxonomy` | The industry vocabulary for search filters                                                                          |
+| Tool                               | Description                                                                                                                      |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `veridion_find_suppliers`          | Companies that make, sell or provide a product or service, filtered by location, size and capabilities                           |
+| `veridion_verify_companies`        | A verdict with evidence for each claim about each company: where it operates, headcount, activities, certifications              |
+| `veridion_segment_companies`       | Count and list companies matching a profile, for market sizing, target lists and regulatory scoping                              |
+| `veridion_summarize_market`        | Size a market or supplier base and see how it splits by country, revenue, industry and business model, without listing companies |
+| `veridion_get_locations_taxonomy`  | The location vocabulary for search filters                                                                                       |
+| `veridion_get_industries_taxonomy` | The industry vocabulary for search filters                                                                                       |
 
 ### Ownership
 
