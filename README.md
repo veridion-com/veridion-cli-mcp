@@ -7,8 +7,8 @@
 <p align="center">Connect AI agents to live data on 780M+ companies: who a company is, who owns it, where it operates, what it makes, and its ESG record.</p>
 
 <p align="center">
-  <a href="https://cursor.com/en/install-mcp?name=veridion&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInZlcmlkaW9uLWNvbXBhbnktaW50ZWxsaWdlbmNlLW1jcCJdfQ=="><img src="https://custom-icon-badges.demolab.com/badge/Install_in_Cursor-000000?style=for-the-badge&logo=cursor-ai-white" alt="Install in Cursor" /></a>
-  <a href="https://vscode.dev/redirect/mcp/install?name=veridion&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22veridion-company-intelligence-mcp%22%5D%7D"><img src="https://custom-icon-badges.demolab.com/badge/Install_in_VS_Code-007ACC?style=for-the-badge&logo=vsc&logoColor=white" alt="Install in VS Code" /></a>
+  <a href="https://cursor.com/en/install-mcp?name=veridion&config=eyJ1cmwiOiJodHRwczovL2RhdGEudmVyaWRpb24uY29tL21jcCJ9"><img src="https://custom-icon-badges.demolab.com/badge/Install_in_Cursor-000000?style=for-the-badge&logo=cursor-ai-white" alt="Install in Cursor" /></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=veridion&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdata.veridion.com%2Fmcp%22%7D"><img src="https://custom-icon-badges.demolab.com/badge/Install_in_VS_Code-007ACC?style=for-the-badge&logo=vsc&logoColor=white" alt="Install in VS Code" /></a>
   <!-- Add the Claude and ChatGPT badges here once those directory listings are approved. -->
 </p>
 
@@ -20,9 +20,27 @@
   <a href="https://veridion.com/developers/self-serve-plans"><b>Create a free account</b></a>
 </p>
 
+## Connect without installing
+
+If your AI client can add a remote MCP server, connect it straight to `https://data.veridion.com/mcp`. You don't need
+this package or Node.js: your client signs you in with your Veridion account in the browser the first time it
+connects. You need an existing Veridion account; the MCP is included in every plan, Free included.
+
+| Client                           | How                                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Claude (web, Desktop and mobile) | Settings → Connectors → Add custom connector, with the URL. Leave the OAuth client ID and secret empty.              |
+| ChatGPT                          | Create a custom app in developer mode with the URL and OAuth. Leave the client ID and secret empty.                  |
+| Claude Code                      | `claude mcp add --transport http veridion https://data.veridion.com/mcp`, then sign in from `/mcp`                   |
+| Codex                            | `codex mcp add veridion --url https://data.veridion.com/mcp`, then `codex mcp login veridion`                        |
+| Cursor                           | The **Install in Cursor** button above, or `"veridion": { "url": "https://data.veridion.com/mcp" }`                  |
+| VS Code and GitHub Copilot       | The **Install in VS Code** button above, or `"veridion": { "type": "http", "url": "https://data.veridion.com/mcp" }` |
+
+The full setup for each client is in [Connect to Veridion MCP](https://docs.veridion.com/docs/connect-the-veridion-mcp).
+
 ## Installation
 
-You need Node.js 20 or later and a Veridion account. The MCP is included in every plan, Free included.
+Use this package when your AI client only runs local MCP servers, or prefers a command to a URL. You need Node.js 20
+or later and a Veridion account. The MCP is included in every plan, Free included.
 
 ### 1. Sign in once
 
@@ -66,13 +84,14 @@ codex mcp add veridion -- npx -y veridion-company-intelligence-mcp
 
 ### Cursor
 
-Use the **Install in Cursor** button above, or add the same `mcpServers` entry as Claude Desktop to
-`~/.cursor/mcp.json`.
+Add the same `mcpServers` entry as Claude Desktop to `~/.cursor/mcp.json`. The **Install in Cursor** button above
+connects with the URL instead, without this package.
 
 ### VS Code and GitHub Copilot
 
-Copilot's agent mode in VS Code uses VS Code's MCP servers. Use the **Install in VS Code** button above, or add this
-to `.vscode/mcp.json` in your project (or to your user `mcp.json` for every project):
+Copilot's agent mode in VS Code uses VS Code's MCP servers. Add this to `.vscode/mcp.json` in your project (or to
+your user `mcp.json` for every project). The **Install in VS Code** button above connects with the URL instead,
+without this package.
 
 ```json
 {
