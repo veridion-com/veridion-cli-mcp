@@ -253,4 +253,4 @@ it was built from this repository. To report a problem, [open an issue](https://
 - [Veridion API docs](https://docs.veridion.com): the APIs behind the tools
 - [Veridion MCP](https://veridion.com/developers/mcp): use cases and integrations
 
-Built by [Veridion](https://veridion.com).
+Powered by [Veridion](https://veridion.com?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
